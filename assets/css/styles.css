@@ -240,20 +240,37 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 .scribble { display: inline-flex; align-items: center; gap: 4px; }
 .scribble__text { font-size: var(--text-hand-sm); }
 .scribble .only-narrow { margin-left: 28px; }
+/* Authored arrow size. Flex layout can stretch an SVG past its width/height
+   attributes and turn this curve into a thin wave with a tiny head. */
+.scribble > svg { flex: none; }
+.scribble > .only-wide { width: 44px; height: 24px; }
+.scribble > .only-narrow { width: 30px; height: 36px; }
 
 
 /* --- SECTION: Maybe this sounds familiar (post-it notes) ---------------- */
-.familiar { gap: 36px; }
+/* Fill the wide measure. Auto margins on a flex item would otherwise
+   shrink this section to the notes' content, which wraps three notes as 2 + 1. */
+.familiar {
+  gap: 36px;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--width-wide) + 2 * var(--gutter)));
+  max-width: min(100%, calc(var(--width-wide) + 2 * var(--gutter)));
+}
 .section-intro { max-width: var(--width-col); gap: 16px; }
 
-/* Post-it grid: add as many <li class="postit"> as you like, they wrap. */
+/* One column on a phone. Three across from 768px, where each note still
+   has room for its quote. A fourth note wraps onto the next row. */
 .postits {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 28px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 28px; align-items: start;
   margin: 0; padding: 14px 0 0;
   list-style: none;
 }
+@media (min-width: 768px) {
+  .postits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .postit {
   position: relative;
+  min-width: 0;
   padding: 30px 24px 26px;
   background: var(--color-white);
   box-shadow: var(--shadow-paper);
@@ -275,8 +292,6 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 
 .aside-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; }
 .aside-row > p:first-child { max-width: 34rem; }
-.aside-note { display: flex; align-items: flex-start; gap: 6px; font-size: var(--text-hand); transform: rotate(-2deg); }
-@media (max-width: 640px) { .aside-row { flex-direction: column-reverse; } }
 
 
 /* --- SECTION: This works best if you're ready (yellow band) ------------- */
@@ -359,6 +374,9 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 }
 .about__caption { display: flex; flex: 1 1 140px; align-items: flex-end; gap: 6px; padding-bottom: 24px; font-size: var(--text-hand); }
 .about__caption .only-narrow { margin-left: 40px; }
+.about__caption > svg { flex: none; }
+.about__caption > .only-wide { width: 40px; height: 28px; }
+.about__caption > .only-narrow { width: 30px; height: 36px; }
 
 
 /* --- SECTION: The practical part (prices) ------------------------------- */
